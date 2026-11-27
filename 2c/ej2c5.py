@@ -48,22 +48,40 @@ import numpy as np
 
 def read_csv(filepath):
     # Write here your code
-    pass
+    return pd.read_csv(filepath)
 
 
 def clean_dataframe(df):
     # Write here your code
-    pass
+    clean_df = df.replace(
+        ['Null', '-', 'NA', 'na', ' '],
+        np.nan
+    )
+    for column in clean_df.columns[1:]:
+        clean_df[column] = pd.to_numeric(
+            clean_df[column], errors='coerce'
+        )
+    return clean_df
 
 
 def dropna_specific_row_in_column(df, column_name):
     # Write here your code
-    pass
+    return df.dropna(subset=[column_name])
 
 
 def fillna_method(df, column_name, fill_method="ffill", fill_value=None, limit=1):
     # Write here your code
-    pass
+    df = df.copy()
+    if fill_method == 'ffill':
+        df[column_name] = df[column_name].ffill(limit=limit)
+    elif fill_method == 'mean':
+        if fill_value is not None:
+            df[column_name] = df[column_name].fillna(fill_value)
+        else:
+            df[column_name] = df[column_name].fillna(df[column_name].mean())
+    else:
+        return None
+    return df
 
 
 # Para probar el código, descomenta las siguientes líneas y asegúrate de que el path al archivo sea correcto

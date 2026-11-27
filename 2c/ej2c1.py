@@ -39,14 +39,27 @@ def select_rows_and_columns(
     df: pd.DataFrame, columns: Union[List[str], List[int]], rows: Optional[slice] = None
 ) -> pd.DataFrame:
     # Write here your code
-    pass
+    if rows is None:
+        rows = slice(None)
+    if isinstance(columns[0], int):
+        return df.iloc[rows, columns]
+    elif isinstance(columns[0], str):
+        selected_rows = df.iloc[rows]
+        return selected_rows.loc[:, columns]
+    else:
+        return df
 
 
 def select_rows_with_conditions(
     df: pd.DataFrame, conditions: Union[str, List[str]]
 ) -> pd.DataFrame:
     # Write here your code
-    pass
+    result = ""
+    if isinstance(conditions, str):
+        return df.query(conditions)
+    else:
+        result = " and ".join(conditions)
+        return df.query(result)
 
 
 # Para probar el código, descomenta las siguientes líneas y asegúrate de tener un archivo CSV 'data/grades.csv'

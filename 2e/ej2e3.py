@@ -48,13 +48,21 @@ def data_processing(
     data, feature_names, target=None, target_names=None, target_feature_name="species"
 ):
     # Write here your code
-    pass
+    df = pd.DataFrame(data, columns=feature_names)
+    if target is not None:
+      if target_names is not None:
+        df[target_feature_name] = np.array(target_names)[target]
+      else:
+        df[target_feature_name] = target
 
+    return df
 
 def pairplot_graphic( df: pd.DataFrame, columns: Optional[List[str]] = None, 
                      **viz_params: Dict[str, str]) -> sns.PairGrid:
     # Write here your code
-    pass
+    plot = sns.pairplot(data=df, vars=columns, **viz_params)
+
+    return plot
 
 
 # Para probar el código, descomenta las siguientes líneas

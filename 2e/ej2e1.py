@@ -37,15 +37,51 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
+diccionario_colores = {0: 'green', 1: 'red', 2: 'blue'}
 
 def plot_area_graph(df, column_name, ax=None):
     # Write here your code
-    pass
+    if ax is None:
+        fig, ax = plt.subplots()
+    else:
+        fig = ax.figure
 
+    for species, group in df.groupby("target"):
+        ax.fill_between(
+            group.index,
+            group[column_name],
+            color=diccionario_colores[species],
+            label=f"Species {species}"
+        )
+
+    ax.set_xlabel("Index")
+    ax.set_ylabel(column_name)
+    ax.set_title(f"Area Graph of {column_name}")
+    ax.legend()
+
+    return fig, ax
 
 def plot_scatter_graph(df, column_name_x, column_name_y, ax=None):
     # Write here your code
-    pass
+    if ax is None:
+        fig, ax = plt.subplots()
+    else:
+        fig = ax.figure
+
+    for species, group in df.groupby("target"):
+        ax.scatter(
+            group[column_name_x],
+            group[column_name_y],
+            color=diccionario_colores[species],
+            label=f"Species {species}"
+        )
+
+    ax.set_xlabel(column_name_x)
+    ax.set_ylabel(column_name_y)
+    ax.set_title(f"Scatter Plot of {column_name_x} vs {column_name_y}")
+    ax.legend()
+
+    return fig, ax
 
 
 # Para probar el código, descomenta las siguientes líneas

@@ -42,20 +42,27 @@ Salida esperada:
 import pandas as pd
 import typing as t
 from pathlib import Path
+import json
 
 
 def read_json_basic(file_path: str) -> pd.DataFrame:
     # Write here your code
-    pass
+    df = pd.read_json(file_path, lines=True)
+    return df
 
 
 def read_json_with_orientation(file_path: str, orient: str) -> pd.DataFrame:
     # Write here your code
-    pass
+    df = pd.read_json(file_path, orient=orient)
+    return df
+    
 
 def read_json_and_normalize(file_path: str, record_path: t.List[str]) -> pd.DataFrame:
     # Write here your code
-    pass
+    with open(file_path, "r") as f:
+        data = json.load(f)
+    df = pd.json_normalize(data, record_path=record_path)
+    return df
 
 # Para probar el código, descomenta las siguientes líneas
 # current_dir = Path(__file__).parent

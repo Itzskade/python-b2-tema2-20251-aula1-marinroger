@@ -40,7 +40,7 @@ def perform_linear_regression(
     data: pd.DataFrame, variable_1: str, variable_2: str
 ) -> Tuple[float, float, float, float, float]:
     # Write here your code
-    pass
+    return linregress(data[variable_1], data[variable_2])
 
 
 def plot_regression_line(
@@ -52,7 +52,27 @@ def plot_regression_line(
     return_fig_ax_test=False,
 ):
     # Write here your code
-    pass
+    fig, ax = plt.subplots()
+
+    x = data[variable_1]
+    y = data[variable_2]
+
+    y_predicted = slope * x + intercept
+    order = np.argsort(x)
+
+    ax.scatter(x, y, label="Actual Data")
+    ax.plot(x.iloc[order], y_predicted.iloc[order], label="Regression Line")
+
+    ax.set_xlabel(variable_1)
+    ax.set_ylabel(variable_2)
+    ax.set_title(f"Linear Regression between {variable_1} and {variable_2}")
+    plt.legend()
+    
+    if return_fig_ax_test:
+        return fig, ax
+    
+    plt.show()
+    return fig, ax
 
 
 # Para probar el código, descomenta este código

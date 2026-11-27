@@ -9,7 +9,8 @@ URL = "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_popul
 
 def test_read_population_data():
     # Check if the Wikipedia page is reachable
-    response = requests.get(URL)
+    response = requests.get(URL, headers={"User-Agent": "PopulationExercise/1.0)"
+    })
     assert response.status_code == 200, "Wikipedia page not reachable"
 
     # Check if tables can be read

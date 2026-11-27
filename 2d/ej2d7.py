@@ -38,21 +38,70 @@ from sklearn.decomposition import PCA
 import matplotlib.pyplot as plt
 
 
-def prepare_data_for_clustering(file_path: str) -> pd.DataFrame:
+
+def prepare_data_for_clustering(file_path: str) -> np.ndarray:
     # Write here your code
-    pass
+    data = pd.read_csv(file_path)
+    data = data.drop(columns="Unnamed: 0")
+    data["Saving accounts"] = data["Saving accounts"].fillna("Unknown")
+    data["Checking account"] = data["Checking account"].fillna("Unknown")
+    data_encoded = pd.get_dummies(data, columns=[
+        "Sex",
+        "Housing",
+        "Saving accounts",
+        "Checking account",
+        "Purpose"
+        ],
+    dtype=int
+    )
+
+    scaler = StandardScaler()
+    data_scaled = scaler.fit_transform(data_encoded)
+
+    return data_scaled
 
 
 def perform_kmeans_clustering(data: np.ndarray, n_clusters: int) -> np.ndarray:
     # Write here your code
-    pass
+    kmeans = KMeans(n_clusters=n_clusters)
+
+    labels = kmeans.fit_predict(data)
+
+    return labels
 
 
 def visualize_clusters(
     data: np.ndarray, labels: np.ndarray, is_testing_execution: bool = False
 ) -> Tuple[np.ndarray, plt.Figure, plt.Axes]:
     # Write here your code
-    pass
+    #pca = PCA(n_components=3)
+    pca = PCA(n_components=2)
+    data_reduced = pca.fit_transform(data)
+
+    #fig, ax = plt.subplots(subplot_kw={"projection": "3d"})
+    fig, ax = plt.subplots()
+
+    scatter = ax.scatter(
+        data_reduced[:, 0],
+        data_reduced[:, 1],
+        #data_reduced[:, 2],
+        c=labels,
+        cmap="tab10",
+        alpha=0.6,
+        s=25
+    )
+
+    ax.legend(*scatter.legend_elements(), title="Clusters")
+    ax.set_title("German Credit — KMeans Clustering")
+    ax.set_xlabel("Principal Component 1")
+    ax.set_ylabel("Principal Component 2")
+    #ax.set_zlabel("Principal Component 3")
+    ax.grid(alpha=0.2)
+
+    if not is_testing_execution:
+        plt.show()
+
+    return data_reduced, fig, ax
 
 
 # Para probar el código, desconmenta las siguientes líneas

@@ -36,17 +36,38 @@ from sklearn.preprocessing import StandardScaler
 
 def prepare_data_for_pca(file_path: str) -> pd.DataFrame:
     # Write here your code
-    pass
+    df = pd.read_csv(file_path, skiprows=14)
+    df = df.drop(columns=["MEDV"])
+    return df
 
 
 def perform_pca(data: pd.DataFrame, n_components: int) -> PCA:
     # Write here your code
-    pass
+    scaler = StandardScaler()
+    scaled_data = scaler.fit_transform(data)
+
+    pca = PCA(n_components=n_components)
+    pca.fit(scaled_data)
+
+    return pca
 
 
 def plot_pca_results(pca: PCA) -> tuple:
     # Write here your code
-    pass
+    variance =  pca.explained_variance_ratio_
+    fig, ax = plt.subplots()
+
+    components = range(1, len(variance) + 1)
+    ax.plot(components, variance, label="Explained Variance")
+
+    ax.set_xlabel("Principal Component")
+    ax.set_ylabel("Explained Variance Ratio")
+    ax.set_title("PCA Results")
+
+    plt.legend()
+    plt.show()
+
+    return fig, ax
 
 
 # Para probar el código, descomenta las siguientes líneas

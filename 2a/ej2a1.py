@@ -25,8 +25,13 @@ import numpy as np
 
 def simulate_dice_rolls(number: int) -> dict:
     # Write here your code
-    pass
+    rolls = np.random.randint(1, 7, number)
 
+    probabilities = {}
+    for face in range(1, 7):
+        probabilities[face] = float(np.sum(rolls == face) / number)
+
+    return probabilities
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # num_rolls = 10000

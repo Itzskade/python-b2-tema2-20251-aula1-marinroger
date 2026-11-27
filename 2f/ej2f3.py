@@ -47,17 +47,38 @@ from typing import Tuple, Dict, Any
 
 def df_to_json(df: pd.DataFrame, filename: str) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     # Write here your code
-    pass
+    params = {
+        "orient": "records",
+        "lines": True
+    }
+    df.to_json(filename, **params)
+    df_loaded = pd.read_json(filename, **params)
 
+    return df_loaded, params
 
 def df_to_csv(df: pd.DataFrame, filename: str) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     # Write here your code
-    pass
+    params = {
+        'sep': ';',
+        'header': None,
+        'encoding': 'utf-8'
+    }
+    df.to_csv(filename, **params)
+
+    df_loaded = pd.read_csv(filename, **params)
+    
+    return df_loaded, params
 
 
 def df_to_excel(df: pd.DataFrame, filename: str) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     # Write here your code
-    pass
+    params = {
+        'sheet_name': 'Pandas to Excel'
+    }
+    df.to_excel(filename, **params)
+    df_loaded = pd.read_excel(filename, **params)
+
+    return df_loaded, params
 
 
 # Para probar el código, descomenta las siguientes líneas

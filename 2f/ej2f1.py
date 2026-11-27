@@ -51,17 +51,26 @@ from pandas.core.frame import DataFrame
 
 def create_histograms(df: DataFrame, features: List[str]) -> Figure:
     # Write here your code
-    pass
+    fig, axes = plt.subplots(2, 3, figsize=(12, 8))
+
+    for feature, ax in zip(features, axes.ravel()):
+        sns.histplot(data=df, x=feature, hue="target", ax=ax)
+    plt.tight_layout()
+
+    return fig
 
 
 def save_img_pickle(fig: Figure, filename: str) -> None:
     # Write here your code
-    pass
+    with open(filename, "wb") as f:
+        pickle.dump(fig, f)
 
 
 def load_and_display_figure(filename: str) -> Figure:
     # Write here your code
-    pass
+    with open(filename, "rb") as f:
+        fig = pickle.load(f)
+    return fig
 
 
 # Para probar el código, descomenta las siguientes líneas

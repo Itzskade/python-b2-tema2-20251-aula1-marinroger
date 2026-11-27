@@ -45,26 +45,42 @@ Salida esperada:
 import pandas as pd
 import typing as t
 
-
 def read_population_data(url: str, match_text: str = None) -> t.List[pd.DataFrame]:
     # Write here your code
-    pass
+    if match_text is not None:
+        tables = pd.read_html(
+            url,
+            match=match_text,
+            attrs={"class": "wikitable"},
+            na_values=["-", "None"]
+        )
+    else:
+        tables = pd.read_html(
+            url,
+            attrs={"class": "wikitable"},
+            na_values=["-", "None"],
+            storage_options={
+                "User-Agent": "PopulationExercise/1.0"
+            }
+        )
+    return tables
 
 
 def get_table_by_string_match(
     tables: t.List[pd.DataFrame], match_text: str
 ) -> t.Union[pd.DataFrame, None]:
     # Write here your code
-    pass
+    return next((df for df in tables if match_text in df.to_string()), None)
 
 
 def count_tables(tables: t.List[pd.DataFrame]) -> int:
     # Write here your code
-    pass
+    return len(tables)
 
 
 # Para probar el código, descomenta las siguientes líneas
 # url = "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+# url = "poblacion.html"
 # tables = read_population_data(url)
 # print(f"Número de tablas en la página: {count_tables(tables)}")
 # selected_table = get_table_by_string_match(tables, "Spain")

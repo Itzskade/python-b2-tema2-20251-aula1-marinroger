@@ -43,21 +43,34 @@ from pathlib import Path
 
 def read_csv_basic(file_path: str) -> pd.DataFrame:
     # Write here your code
-    pass
+    df = pd.read_csv(file_path)
+
+    return df
 
 def read_csv_header_issue(file_path: str, header_row: int) -> pd.DataFrame:
     # Write here your code
-    pass
+    df = pd.read_csv(file_path, header=header_row)
+
+    return df
 
 def read_csv_multi_index(file_path: str, index_cols: t.List[str]) -> pd.DataFrame:
     # Write here your code
-    pass
+    df = pd.read_csv(file_path, index_col=index_cols)
+
+    return df
 
 def read_csv_custom_separator(
     file_path: str, separator: str, decimal: str
 ) -> pd.DataFrame:
     # Write here your code
-    pass
+    df = pd.read_csv(
+        file_path,
+        sep=separator,
+        decimal=decimal,
+        na_values=["Unrated"]
+    )
+
+    return df
 
 
 # Para probar el código, descomenta las siguientes líneas

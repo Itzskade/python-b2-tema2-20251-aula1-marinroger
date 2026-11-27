@@ -31,15 +31,19 @@ from pathlib import Path
 
 def read_excel_sheet(file_path: str) -> pd.DataFrame:
     # Write here your code
-    pass 
-
+    df = pd.read_excel(file_path, sheet_name="Sheet1")
+    return df
 
 
 def read_excel_custom_sheet(file_path: str) -> pd.DataFrame:
     def is_not_empty_column(col):
         # Write here your code
         pass
-
+    df = pd.read_excel(file_path, sheet_name="Sheet2", header=3, skipfooter=4)
+    df = df.dropna(axis=0, how="all")
+    df = df.dropna(axis=1, how="all")
+    
+    return df
 
 # Para probar el código, descomenta las siguientes líneas
 # file_path = "data/ej2b4/ramen-ratings.xlsx"

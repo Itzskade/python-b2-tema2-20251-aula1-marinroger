@@ -56,7 +56,39 @@ def compare_monthly_sales(
     sales_year1: list, sales_year2: list, sales_year3: list, months: list
 ) -> t.Tuple[plt.Figure, plt.Axes, plt.Axes]:
     # Write here your code
-    pass
+    fig, (ax1, ax2) = plt.subplots(1, 2)
+    ax3 = ax1.twinx()
+
+    x = np.arange(len(months))
+    width = 0.35
+
+    cum_sales_year1 = np.cumsum(sales_year1)
+    cum_sales_year2 = np.cumsum(sales_year2)
+
+    ax1.bar(x - width / 2, sales_year1, label="Ventas 2020",
+            width=width, edgecolor="white", linewidth=0.7)
+    
+    ax1.bar(x + width / 2, sales_year2, label="Ventas 2021",
+            width=width, edgecolor="white", linewidth=0.7)
+
+    ax3.plot(x, cum_sales_year1, label="Cumulative Sales 2020")
+    ax3.plot(x, cum_sales_year2, label="Cumulative Sales 2021")
+
+    ax1.set_title("Monthly Sales Comparison: 2020 vs 2021")
+
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(months)
+
+    ax1.set_ylabel("Monthly Sales")
+    ax3.set_ylabel("Cumulative Sales")
+
+    ax1.legend(loc="upper left")
+    ax3.legend(loc="upper right")
+
+    ax2.pie(sales_year3, labels=months, autopct="%1.1f%%")
+    ax2.set_title("2022 Monthly Sales Distribution")
+
+    return fig, ax1, ax2
 
 
 # Para probar el código, descomenta las siguientes líneas

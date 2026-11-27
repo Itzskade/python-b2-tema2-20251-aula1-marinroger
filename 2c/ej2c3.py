@@ -49,37 +49,42 @@ import pandas as pd
 
 def read_csv_basic(file_path):
     # Write here your code
-    pass
+    return pd.read_csv(file_path)
 
 
 def stack_dataframe(df):
     # Write here your code
-    pass
+    return df.stack()
 
 
 def unstack_dataframe(df_stacked):
     # Write here your code
-    pass
+    return df_stacked.unstack()
 
 
 def pivot_dataframe(df):
     # Write here your code
-    pass
+    return df.pivot(
+        index="Product ID",
+        columns="Category",
+        values="Price"
+    )
 
 
 def melt_dataframe(df):
     # Write here your code
-    pass
+    return df.melt()
 
 
 def transpose_dataframe(df):
     # Write here your code
-    pass
+    return df.T
 
 
 def show_dataframe(nombre, df):
     # Write here your code
-    pass
+    print(nombre)
+    print(df.head())
 
 
 # # Para probar el código, descomenta las siguientes líneas

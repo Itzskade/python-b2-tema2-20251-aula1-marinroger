@@ -62,22 +62,61 @@ from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 
 def create_meshgrid(X, resolution=0.02):
     # Write here your code
-    pass
+    x_min = np.min(X[:, 0]) - 1
+    x_max = np.max(X[:, 0]) + 1
+    y_min = np.min(X[:, 1]) - 1
+    y_max = np.max(X[:, 1]) + 1
+
+    x = np.arange(x_min, x_max, resolution)
+    y = np.arange(y_min, y_max, resolution)
+
+    xx, yy = np.meshgrid(x, y)
+
+    return xx, yy
 
 
 def plot_decision_boundaries(ax, X, y, classifier, resolution=0.02):
     # Write here your code
-    pass
+    xx, yy = create_meshgrid(X, resolution)
 
+    grid_points  = np.column_stack((xx.ravel(), yy.ravel()))
+
+    Z = classifier.predict(grid_points)
+    Z = Z.reshape(xx.shape)
+
+    cmap = ListedColormap(["green", "red", "blue"])
+
+    ax.contourf(xx, yy, Z, alpha=0.3, cmap=cmap)
+    ax.scatter(X[:, 0], X[:, 1], c=y, cmap=cmap)
+
+    return ax
 
 def plot_confusion_matrix(ax, y_true, y_pred, classes):
     # Write here your code
-    pass
+    cm = confusion_matrix(y_true, y_pred)
+
+    display = ConfusionMatrixDisplay(
+        confusion_matrix=cm,
+        display_labels=classes
+    )
+
+    display.plot(ax=ax)
+    ax.set_title("Confusion Matrix")
+
+    return ax
 
 
 def train_and_visualize(X, y):
     # Write here your code
-    pass
+    X_train, X_test, y_train, y_test = train_test_split(X, y)
+
+    classifier = KNeighborsClassifier(
+        weights="uniform",
+        metric="minkowski"
+    )
+    classifier.fit(X_train, y_train)
+    
+    return X_train, X_test, y_train, y_test, classifier
 
 
 # Para probar el código, descomenta las siguientes líneas

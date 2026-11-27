@@ -38,21 +38,35 @@ import typing as t
 
 def gaussian(x: float, amplitude: float, mean: float, stddev: float) -> float:
     # Write here your code
-    pass
+    return amplitude * np.exp(-(x - mean)**2 / (2 * stddev**2))
 
 def gaussian_fit_and_integration(
     data_x: t.List[float], data_y: t.List[float]
 ) -> t.Tuple[t.Tuple[float], float]:
     # Write here your code
-    pass
+    gaussian_params, _ = optimize.curve_fit(
+        gaussian, data_x, data_y
+    )
 
+    integral, _ = integrate.quad(
+        gaussian,
+        min(data_x),
+        max(data_x),
+        args=tuple(gaussian_params)
+    )
+    return gaussian_params, integral
 
 def plot_gaussian_fit(
     data_x: t.List[float], data_y: t.List[float], gaussian_params: t.Tuple[float]
 ):
     # Write here your code
-    pass
+    plt.scatter(data_x, data_y, label="Real data")
+    fitted_y = gaussian(data_x, *gaussian_params)
 
+    plt.plot(data_x, fitted_y, label="Gaussian Fit")
+
+    plt.legend()
+    plt.show()
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # data_x = np.linspace(-5, 5, 100)

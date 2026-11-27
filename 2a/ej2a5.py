@@ -27,7 +27,7 @@ Ejemplo:
         Un gráfico mostrando los datos originales, la regresión lineal y la interpolación.
 """
 
-from scipy import interpolate
+from scipy import interpolate, optimize
 import numpy as np
 import matplotlib.pyplot as plt
 import typing as t
@@ -37,13 +37,43 @@ def linear_regression_and_interpolation(
     data_x: t.List[float], data_y: t.List[float]
 ) -> t.Dict[str, t.Any]:
     # Write here your code
-    pass
+
+    def linear_model(x, m, b):
+        return m * x + b
+
+    (slope, intercept), _ = optimize.curve_fit(
+        linear_model, data_x, data_y
+    )
+
+    interpolation = interpolate.interp1d(data_x, data_y)
+    interpolated_data = interpolation(data_x)
+
+    results = {
+        "linear_regression": {
+            "slope": slope,
+            "intercept": intercept
+        },
+        "interpolated_data": interpolated_data
+    }
+    return results
 
 
 def plot_results(data_x: t.List[float], data_y: t.List[float], results: t.Dict):
     # Write here your code
-    pass
+    plt.scatter(data_x, data_y, label="Real data")
 
+    m = results["linear_regression"]["slope"]
+    b = results["linear_regression"]["intercept"]
+
+    regression_y = m * np.asarray(data_x) + b
+    plt.plot(data_x, regression_y, label="Linear regression")
+
+    interpolation_y = results["interpolated_data"](data_x)
+    plt.plot(data_x, interpolation_y, label="Interpolation")
+    
+    plt.legend(loc="upper left")
+    plt.show()
+    
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # data_x = np.linspace(0, 10, 100)

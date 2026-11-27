@@ -26,7 +26,11 @@ def create_and_modify_meshgrid(
     start: int, end: int, step: int
 ) -> t.Tuple[np.ndarray, np.ndarray]:
     # Write here your code
-    pass
+    values = np.arange(start, end + 1, step)
+    x, y = np.meshgrid(values, values)
+    x[0, :] = 99
+
+    return x, y
 
 
 # Para probar tu código, puedes usar los siguientes parámetros:
